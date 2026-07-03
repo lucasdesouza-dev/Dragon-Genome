@@ -1,12 +1,12 @@
 # Dragon Genome Institute — Roadmap
 
-> O Linear não tem uma entidade criável chamada "Roadmap" (é uma view sobre Projects/Initiatives). Este documento é o Roadmap oficial; a Initiative e os Projects no Linear são a execução dele. Ver [LINEAR_STRUCTURE.md](LINEAR_STRUCTURE.md) para o mapeamento exato de conceito → entidade do Linear.
+> O Linear não tem uma entidade criável chamada "Roadmap" (é uma view sobre Projects/Initiatives). Este documento é o Roadmap oficial; o Project único **"Dragon Genome Institute"** e suas Milestones no Linear são a execução dele. Ver [LINEAR_STRUCTURE.md](LINEAR_STRUCTURE.md) para o mapeamento exato de conceito → entidade do Linear.
 
 ## Princípio
 
 Nenhum código é escrito antes da arquitetura estar aprovada e existir uma Issue correspondente no Linear (única fonte de requisitos). Este roadmap cobre apenas a **plataforma de software** — o conteúdo científico dos dragões é responsabilidade exclusiva do product owner (fora deste roadmap).
 
-## Fase 1 — Fundação + Core (desdobramento completo em Milestones/Issues no Linear)
+## Fase 1 — Fundação + Core (desdobramento completo em Issues no Linear)
 
 Ordem de dependência: Platform Setup → Database Schema → (Design System em paralelo) → Auth → Species Database → Genome Database → Genome Explorer.
 
@@ -18,17 +18,17 @@ Ordem de dependência: Platform Setup → Database Schema → (Design System em 
 6. **Genome Database** — registro científico por indivíduo (DCP §19): Genome ID, medidas, genótipo, parentesco, workflow de status.
 7. **Genome Explorer** — busca/listagem/filtro básico sobre Species + Individual.
 
-## Fase 2 — Expansão da Plataforma (esqueleto: só escopo, sem Milestones/Issues ainda)
+## Fase 2 — Expansão da Plataforma (esqueleto: só escopo, sem Issues ainda)
 
 25 módulos do brief original que não migraram para a Fase 1: Genealogy, Phylogenetic Tree, Evolution, Ecology, Behavior, Anatomy, Genetics, Reproduction, Conservation, Habitats, Maps, Timeline, Research Papers, Media Gallery, Laboratory, Genome Simulator, Mutation Simulator, Administration, Permissions, Audit Logs, Settings, Notifications, API, Search Engine, Dashboard.
 
-Cada um desses vira um Project no Linear com uma descrição de escopo de um parágrafo (o que é, do que depende da Fase 1) — o desdobramento em Milestones/Issues acontece quando a Fase 1 estiver validada e o trabalho daquele módulo específico for priorizado.
+Cada um desses é uma Milestone dentro do Project único "Dragon Genome Institute" no Linear, com uma descrição de escopo de um parágrafo (o que é, do que depende da Fase 1) — o desdobramento em Issues acontece quando a Fase 1 estiver validada e o trabalho daquele módulo específico for priorizado.
 
-## Decisões em aberto (cada uma vira uma Issue de decisão explícita, prioridade Alta, dentro do Epic correspondente — não ficam assumidas em silêncio)
+## Decisões em aberto (cada uma vira uma Issue de decisão explícita, prioridade Alta, dentro da Milestone correspondente — não ficam assumidas em silêncio)
 
-- **Provedor de Postgres** — decidir na Epic "Platform Setup & Architecture" (afeta disponibilidade de PostGIS, estratégia de connection pooling em ambiente serverless).
-- **Formato do Genome ID** — o DCP exige o campo mas não define formato; decidir na Epic "Genome Database" antes da lógica de geração/unicidade.
-- **MapLibre: mundo real vs. mundo fictício** — decidir antes da Epic "Maps" (Fase 2) começar; afeta o tipo de geometria de `DistributionArea` e a fonte de tiles.
+- **Provedor de Postgres** — decidir na Milestone "Platform Setup & Architecture" (afeta disponibilidade de PostGIS, estratégia de connection pooling em ambiente serverless).
+- **Formato do Genome ID** — o DCP exige o campo mas não define formato; decidir na Milestone "Genome Database" antes da lógica de geração/unicidade.
+- **MapLibre: mundo real vs. mundo fictício** — decidir antes da Milestone "Maps" (Fase 2) começar; afeta o tipo de geometria de `DistributionArea` e a fonte de tiles.
 - **Escopo de "Laboratory" e "Timeline"** — não definidos no DCP nem no brief original; precisam de uma definição de um parágrafo do product owner antes de sair do estágio de esqueleto.
 
 ## Notas técnicas para a Fase 2 (registradas agora para não perder o contexto)
